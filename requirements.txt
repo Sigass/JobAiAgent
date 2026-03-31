@@ -1,0 +1,11 @@
+streamlit
+requests
+beautifulsoup4
+pandas
+openai
+notion-client
+python-dotenv
+selenium
+webdriver-manager
+numpy
+reportlab
