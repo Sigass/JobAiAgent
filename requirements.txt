@@ -2,7 +2,7 @@ streamlit
 requests
 beautifulsoup4
 pandas
-openai
+# openai removed for Ollama
 notion-client
 python-dotenv
 selenium

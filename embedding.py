@@ -1,15 +1,22 @@
-import openai
-import numpy as np
-from config import OPENAI_API_KEY
+import warnings
+import logging
+import os
 
-openai.api_key = OPENAI_API_KEY
+warnings.filterwarnings("ignore")
+os.environ["TRANSFORMERS_VERBOSITY"] = "error"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+logging.getLogger("transformers").setLevel(logging.ERROR)
+logging.getLogger("sentence_transformers").setLevel(logging.ERROR)
+logging.disable(logging.WARNING)
+
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer('all-MiniLM-L6-v2')
 
 def get_embedding(text):
-    response = openai.Embedding.create(
-        model="text-embedding-3-small",
-        input=text
-    )
-    return np.array(response["data"][0]["embedding"])
+    embedding = model.encode(text)
+    return np.array(embedding)
 
 def cosine_similarity(a, b):
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
